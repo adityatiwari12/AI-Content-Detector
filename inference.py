@@ -12,12 +12,14 @@ import torch.nn.functional as F
 from torchvision import models, transforms
 from PIL import Image
 import numpy as np
+import streamlit as st
 from groq import Groq
 from dotenv import load_dotenv
 
 # ─── Groq Configuration ──────────────────────────────────────────────────
 load_dotenv()
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+# Prioritize Streamlit secrets for deployment, fallback to direct key for local
+GROQ_API_KEY = st.secrets.get("GROQ_API_KEY", os.getenv("GROQ_API_KEY"))
 groq_client = Groq(api_key=GROQ_API_KEY)
 
 
